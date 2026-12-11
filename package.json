@@ -1,0 +1,25 @@
+{
+  "name": "event-management-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi-tenant Event Management & Registration SaaS Platform (Next.js + Express + MongoDB)",
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c cyan,magenta \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "test": "npm --prefix backend test && npm --prefix frontend test",
+    "test:backend": "npm --prefix backend test",
+    "test:frontend": "npm --prefix frontend test",
+    "test:e2e": "npm --prefix frontend run test:e2e",
+    "test:e2e:local": "powershell -ExecutionPolicy Bypass -File scripts/run-e2e.ps1",
+    "lint": "npm --prefix backend run lint && npm --prefix frontend run lint",
+    "seed:admin": "npm --prefix backend run seed:admin"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

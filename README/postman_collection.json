@@ -1,0 +1,78 @@
+{
+  "info": {
+    "name": "EventFlow Platform API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api/v1" },
+    { "key": "orgToken", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "eventId", "value": "" },
+    { "key": "eventSlug", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+    },
+    {
+      "name": "Auth - Register Organization",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/register",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"organizationName\": \"Demo Tech Community\",\n  \"email\": \"demo@techcommunity.org\",\n  \"phone\": \"+1 555 010 2020\",\n  \"password\": \"StrongPass123\",\n  \"description\": \"Community hosting free engineering workshops and conferences.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Organization Login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"demo@techcommunity.org\",\n  \"password\": \"StrongPass123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Organization Dashboard",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/organizations/dashboard",
+        "header": [{ "key": "Authorization", "value": "Bearer {{orgToken}}" }]
+      }
+    },
+    {
+      "name": "Create Event",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/events",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{orgToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Cloud Native Summit 2027\",\n  \"description\": \"Full-day free developer summit on Kubernetes and platform engineering.\",\n  \"category\": \"Technology\",\n  \"eventDate\": \"2027-05-20\",\n  \"startTime\": \"09:30\",\n  \"endTime\": \"17:00\",\n  \"mode\": \"hybrid\",\n  \"venue\": { \"venueName\": \"Tech Park Hall\", \"city\": \"Bengaluru\", \"country\": \"India\", \"meetingUrl\": \"https://meet.example.com/cloud\" },\n  \"organizer\": { \"name\": \"Demo Team\", \"contactEmail\": \"demo@techcommunity.org\", \"contactPhone\": \"+1 555 010 2020\" },\n  \"maxRegistrations\": 250\n}"
+        }
+      }
+    },
+    {
+      "name": "Public - Get Event by Slug",
+      "request": { "method": "GET", "url": "{{baseUrl}}/public/events/{{eventSlug}}" }
+    },
+    {
+      "name": "Admin - Dashboard",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/admin/dashboard",
+        "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }]
+      }
+    }
+  ]
+}
