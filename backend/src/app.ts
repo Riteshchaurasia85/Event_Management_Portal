@@ -14,7 +14,7 @@ import apiRoutes from './routes';
 const app = express();
 
 const allowedOrigins = Array.from(
-  new Set([env.CLIENT_URL, env.FRONTEND_URL, 'http://localhost:3000'])
+  new Set([env.CLIENT_URL, env.FRONTEND_URL, 'https://event-management-portal-awyw.onrender.com'])
 );
 
 app.use(
