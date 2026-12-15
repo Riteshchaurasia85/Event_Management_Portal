@@ -2,7 +2,7 @@ import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
 import { useAuthStore } from '@/store/authStore';
 
 export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || 'https://event-management-portal-awyw.onrender.com/api/v1';
+  process.env.NEXT_PUBLICL || 'https://event-management-portal-awyw.onrender.com/api/v1';
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
