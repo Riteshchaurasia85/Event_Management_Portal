@@ -19,7 +19,7 @@ export function getMediaUrl(pathOrUrl?: string): string {
   if (pathOrUrl.startsWith('http://') || pathOrUrl.startsWith('https://')) {
     return pathOrUrl;
   }
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1';
+  const apiUrl = process.env.NEXT_PUBLIC_APL || 'https://event-management-portal-awyw.onrender.com/api/v1';
   const baseOrigin = apiUrl.replace(/\/api\/v1\/?$/, '');
   return `${baseOrigin}${pathOrUrl.startsWith('/') ? '' : '/'}${pathOrUrl}`;
 }
