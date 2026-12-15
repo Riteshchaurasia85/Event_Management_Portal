@@ -14,7 +14,7 @@ import apiRoutes from './routes';
 const app = express();
 
 const allowedOrigins = Array.from(
-  new Set([env.CLIENT_URL, env.FRONTEND_URL, 'https://event-management-portal-awyw.onrender.com'])
+  new Set([env.CLIENT_URL, env.FRONTEND_URL, 'https://event-management-portal-nine-psi.vercel.app'])
 );
 
 app.use(
